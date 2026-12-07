@@ -5,25 +5,23 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"Instrument Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+        accent: {
+          DEFAULT: '#1D4ED8',
+          hover: '#1E40AF',
+          light: '#3B82F6',
         },
       },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
       boxShadow: {
-        xs: '0 1px 2px 0 rgb(15 23 42 / 0.04)',
+        xs: '0 1px 2px 0 rgba(28, 25, 23, 0.05)',
+        sm: '0 8px 24px 0 rgba(28, 25, 23, 0.06)',
       },
     },
   },

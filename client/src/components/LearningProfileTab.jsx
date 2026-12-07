@@ -19,9 +19,9 @@ import { useToast } from '../context/ToastContext';
 
 const EXPERIENCE_LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 const TEACHING_STYLES = [
-  { id: 'Concise', desc: 'Crisp, high-signal bullet points and short snippets.' },
-  { id: 'Detailed', desc: 'Step-by-step explanations with analogies and examples.' },
-  { id: 'Socratic', desc: 'Guiding questions and hints to build intuition.' },
+  { id: 'Concise', desc: 'Crisp bullet points and short snippets.' },
+  { id: 'Detailed', desc: 'Step-by-step explanations with examples.' },
+  { id: 'Socratic', desc: 'Guiding questions before full solutions.' },
 ];
 const QUIZ_DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
 const SUGGESTED_TAGS = [
@@ -147,7 +147,7 @@ export default function LearningProfileTab() {
         },
         { headers }
       );
-      setSavedMsg('Profile updated. Study Assistant and quiz defaults are saved.');
+      setSavedMsg('Profile updated');
       showToast('Profile updated');
       setTimeout(() => setSavedMsg(''), 4000);
     } catch (err) {
@@ -162,66 +162,66 @@ export default function LearningProfileTab() {
   if (loading) {
     return (
       <div className="flex min-h-[320px] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" strokeWidth={1.75} />
+        <Loader2 className="h-5 w-5 animate-spin text-[#1D4ED8] dark:text-blue-400" strokeWidth={1.5} />
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSave} className="space-y-6 pb-6 text-[#0F172A] dark:text-[#F8FAFC]">
-      <div className="border-b border-[#E2E8F0] pb-4 dark:border-[#1F2937]">
+    <form onSubmit={handleSave} className="space-y-6 pb-6 text-[#1C1917] dark:text-[#EDEDEB]">
+      <div className="border-b border-[#1C1917]/10 pb-4 dark:border-white/[0.08]">
         <div className="flex items-center gap-2">
-          <GraduationCap className="h-5 w-5 text-[#2563EB] dark:text-blue-400" strokeWidth={1.75} />
-          <h2 className="text-lg font-bold tracking-tight">Learning Profile</h2>
+          <GraduationCap className="h-4 w-4 text-[#57534E] dark:text-[#A1A1A8]" strokeWidth={1.5} />
+          <h2 className="text-lg font-medium">Learning profile</h2>
         </div>
-        <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
-          Personalize your academic background, Study Assistant teaching style, and study goals.
+        <p className="mt-1 text-xs text-[#57534E] dark:text-[#A1A1A8]">
+          Academic background, study assistant style, and learning goals
         </p>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
+        <div className="rounded-lg border border-[#DC2626]/20 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-[#DC2626] dark:border-[#E5484D]/30 dark:bg-rose-950/40 dark:text-[#E5484D]">
           {error}
         </div>
       )}
 
       {savedMsg && (
-        <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" strokeWidth={1.75} />
+        <div className="flex items-center gap-2 rounded-lg border border-[#16A34A]/20 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-[#16A34A] dark:border-[#4CC38A]/30 dark:bg-emerald-950/40 dark:text-[#4CC38A]">
+          <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.5} />
           <span>{savedMsg}</span>
         </div>
       )}
 
       {/* Academic Background */}
       <section className="space-y-4">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
-          Background &amp; Experience
+        <h3 className="text-xs font-medium text-[#57534E] dark:text-[#A1A1A8]">
+          Background and experience
         </h3>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold">Institution / School</label>
+            <label className="mb-1 block text-xs font-medium">Institution or school</label>
             <input
               type="text"
               value={form.institution}
               onChange={(e) => setForm((p) => ({ ...p, institution: e.target.value }))}
-              placeholder="e.g., Stanford University or Self-Taught"
-              className="min-h-[44px] w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-base focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC]"
+              placeholder="University or independent"
+              className="min-h-[40px] w-full rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] px-3 py-2 text-base focus:border-[#1D4ED8] focus:bg-white focus:outline-none sm:text-sm dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#EDEDEB]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold">Experience Level</label>
-            <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 dark:border-[#1F2937] dark:bg-[#0B0F19]">
+            <label className="mb-1 block text-xs font-medium">Experience level</label>
+            <div className="grid grid-cols-3 gap-1 rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] p-1 dark:border-white/[0.08] dark:bg-[#232327]">
               {EXPERIENCE_LEVELS.map((lvl) => (
                 <button
                   key={lvl}
                   type="button"
                   onClick={() => setForm((p) => ({ ...p, experienceLevel: lvl }))}
-                  className={`min-h-[38px] rounded-md py-1.5 text-xs font-semibold transition ${
+                  className={`min-h-[36px] rounded-md py-1.5 text-xs font-medium transition-colors duration-150 ease-out ${
                     form.experienceLevel === lvl
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-[#475569] hover:bg-slate-200/70 dark:text-[#94A3B8] dark:hover:bg-slate-800'
+                      ? 'bg-[#1D4ED8] text-white dark:bg-[#EDEDEB] dark:text-[#121214]'
+                      : 'text-[#57534E] hover:bg-[#EFECE6] dark:text-[#A1A1A8] dark:hover:bg-[#2c2c32]'
                   }`}
                 >
                   {lvl}
@@ -232,64 +232,62 @@ export default function LearningProfileTab() {
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold">Bio</label>
+          <label className="mb-1 block text-xs font-medium">Bio</label>
           <textarea
             rows={2}
             maxLength={500}
             value={form.bio}
             onChange={(e) => setForm((p) => ({ ...p, bio: e.target.value }))}
-            placeholder="Share what you are currently studying or aiming to build..."
-            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-base focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC]"
+            placeholder="Current topics or study focus"
+            className="w-full rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] px-3 py-2 text-base focus:border-[#1D4ED8] focus:bg-white focus:outline-none sm:text-sm dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#EDEDEB]"
           />
         </div>
       </section>
 
       {/* Social Links */}
-      <section className="space-y-3 border-t border-[#E2E8F0] pt-4 dark:border-[#1F2937]">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
-          Social Links
-        </h3>
+      <section className="space-y-3 border-t border-[#1C1917]/10 pt-4 dark:border-white/[0.08]">
+        <h3 className="text-xs font-medium text-[#57534E] dark:text-[#A1A1A8]">Social links</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="relative">
             <Github
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]"
-              strokeWidth={1.75}
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C] dark:text-[#7D7D85]"
+              strokeWidth={1.5}
             />
             <input
               type="url"
               value={form.github}
               onChange={(e) => setForm((p) => ({ ...p, github: e.target.value }))}
               placeholder="https://github.com/username"
-              className="min-h-[44px] w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-9 pr-3 text-base focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC]"
+              className="min-h-[40px] w-full rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] py-2 pl-9 pr-3 text-base focus:border-[#1D4ED8] focus:bg-white focus:outline-none sm:text-sm dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#EDEDEB]"
             />
           </div>
           <div className="relative">
             <Linkedin
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]"
-              strokeWidth={1.75}
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C] dark:text-[#7D7D85]"
+              strokeWidth={1.5}
             />
             <input
               type="url"
               value={form.linkedin}
               onChange={(e) => setForm((p) => ({ ...p, linkedin: e.target.value }))}
               placeholder="https://linkedin.com/in/username"
-              className="min-h-[44px] w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-9 pr-3 text-base focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC]"
+              className="min-h-[40px] w-full rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] py-2 pl-9 pr-3 text-base focus:border-[#1D4ED8] focus:bg-white focus:outline-none sm:text-sm dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#EDEDEB]"
             />
           </div>
         </div>
       </section>
 
       {/* Study Assistant & Quiz Preferences */}
-      <section className="space-y-4 border-t border-[#E2E8F0] pt-4 dark:border-[#1F2937]">
-        <div className="flex items-center gap-1.5">
-          <MessageSquareText className="h-4 w-4 text-[#2563EB] dark:text-blue-400" strokeWidth={1.75} />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
-            Study Assistant &amp; Quiz Preferences
+      <section className="space-y-4 border-t border-[#1C1917]/10 pt-4 dark:border-white/[0.08]">
+        <div className="flex items-center gap-2">
+          <MessageSquareText className="h-4 w-4 text-[#78716C] dark:text-[#7D7D85]" strokeWidth={1.5} />
+          <h3 className="text-xs font-medium text-[#57534E] dark:text-[#A1A1A8]">
+            Study assistant and quiz preferences
           </h3>
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-semibold">Preferred Teaching Style</label>
+          <label className="mb-2 block text-xs font-medium">Preferred teaching style</label>
           <div className="grid gap-2 sm:grid-cols-3">
             {TEACHING_STYLES.map((style) => {
               const active = form.teachingStyle === style.id;
@@ -298,17 +296,17 @@ export default function LearningProfileTab() {
                   key={style.id}
                   type="button"
                   onClick={() => setForm((p) => ({ ...p, teachingStyle: style.id }))}
-                  className={`min-h-[44px] rounded-lg border p-3 text-left transition ${
+                  className={`min-h-[44px] rounded-lg border p-3 text-left transition-colors duration-150 ease-out ${
                     active
-                      ? 'border-[#2563EB] bg-blue-50/70 ring-1 ring-[#2563EB] dark:border-blue-500 dark:bg-blue-950/40'
-                      : 'border-[#E2E8F0] bg-white hover:border-slate-300 dark:border-[#1F2937] dark:bg-[#0B0F19]'
+                      ? 'border-[#1D4ED8] bg-blue-50/60 ring-1 ring-[#1D4ED8] dark:border-blue-400 dark:bg-blue-950/30'
+                      : 'border-[#1C1917]/10 bg-[#FAF9F6] hover:border-[#1C1917]/25 dark:border-white/[0.08] dark:bg-[#232327]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold">{style.id}</span>
-                    {active && <Check className="h-3.5 w-3.5 text-[#2563EB] dark:text-blue-400" strokeWidth={1.75} />}
+                    <span className="text-xs font-medium">{style.id}</span>
+                    {active && <Check className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-blue-400" strokeWidth={1.5} />}
                   </div>
-                  <p className="mt-1 text-[11px] leading-snug text-[#475569] dark:text-[#94A3B8]">
+                  <p className="mt-1 text-xs leading-snug text-[#57534E] dark:text-[#A1A1A8]">
                     {style.desc}
                   </p>
                 </button>
@@ -319,17 +317,17 @@ export default function LearningProfileTab() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold">Default Quiz Difficulty</label>
-            <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 dark:border-[#1F2937] dark:bg-[#0B0F19]">
+            <label className="mb-1.5 block text-xs font-medium">Default quiz difficulty</label>
+            <div className="grid grid-cols-3 gap-1 rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] p-1 dark:border-white/[0.08] dark:bg-[#232327]">
               {QUIZ_DIFFICULTIES.map((diff) => (
                 <button
                   key={diff}
                   type="button"
                   onClick={() => setForm((p) => ({ ...p, quizDifficulty: diff }))}
-                  className={`min-h-[38px] rounded-md py-1.5 text-xs font-semibold transition ${
+                  className={`min-h-[36px] rounded-md py-1.5 text-xs font-medium transition-colors duration-150 ease-out ${
                     form.quizDifficulty === diff
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-[#475569] hover:bg-slate-200/70 dark:text-[#94A3B8] dark:hover:bg-slate-800'
+                      ? 'bg-[#1D4ED8] text-white dark:bg-[#EDEDEB] dark:text-[#121214]'
+                      : 'text-[#57534E] hover:bg-[#EFECE6] dark:text-[#A1A1A8] dark:hover:bg-[#2c2c32]'
                   }`}
                 >
                   {diff}
@@ -339,9 +337,9 @@ export default function LearningProfileTab() {
           </div>
 
           <div>
-            <label className="mb-1.5 flex items-center gap-1 text-xs font-semibold">
-              <Target className="h-3.5 w-3.5 text-[#2563EB] dark:text-blue-400" strokeWidth={1.75} />
-              Daily Study Goal (minutes/day)
+            <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium">
+              <Target className="h-3.5 w-3.5 text-[#78716C] dark:text-[#7D7D85]" strokeWidth={1.5} />
+              Daily study goal (minutes/day)
             </label>
             <input
               type="number"
@@ -352,16 +350,16 @@ export default function LearningProfileTab() {
               onChange={(e) =>
                 setForm((p) => ({ ...p, dailyStudyGoalMinutes: e.target.value }))
               }
-              className="min-h-[44px] w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-base focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC]"
+              className="min-h-[40px] w-full rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] px-3 py-2 font-mono text-base tabular-nums focus:border-[#1D4ED8] focus:bg-white focus:outline-none sm:text-sm dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#EDEDEB]"
             />
           </div>
         </div>
       </section>
 
       {/* Learning Goals / Interest Tags */}
-      <section className="space-y-3 border-t border-[#E2E8F0] pt-4 dark:border-[#1F2937]">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
-          Learning Goals &amp; Interest Tags
+      <section className="space-y-3 border-t border-[#1C1917]/10 pt-4 dark:border-white/[0.08]">
+        <h3 className="text-xs font-medium text-[#57534E] dark:text-[#A1A1A8]">
+          Learning goals and interest tags
         </h3>
 
         <div className="flex flex-wrap gap-2">
@@ -372,10 +370,10 @@ export default function LearningProfileTab() {
                 key={tag}
                 type="button"
                 onClick={() => toggleTag(tag)}
-                className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-150 ease-out ${
                   selected
-                    ? 'bg-[#2563EB] text-white'
-                    : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:bg-slate-100 dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#94A3B8]'
+                    ? 'bg-[#1D4ED8] text-white dark:bg-[#EDEDEB] dark:text-[#121214]'
+                    : 'border border-[#1C1917]/10 bg-[#FAF9F6] text-[#57534E] hover:bg-[#EFECE6] dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#A1A1A8]'
                 }`}
               >
                 {tag}
@@ -387,16 +385,16 @@ export default function LearningProfileTab() {
             .map((tag) => (
               <span
                 key={tag}
-                className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-[#2563EB] px-3 py-1 text-xs font-medium text-white"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#1D4ED8] px-3 py-1 text-xs font-medium text-white dark:bg-[#EDEDEB] dark:text-[#121214]"
               >
                 {tag}
                 <button
                   type="button"
                   onClick={() => toggleTag(tag)}
                   aria-label={`Remove ${tag}`}
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-md hover:bg-blue-700"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-md hover:opacity-75"
                 >
-                  <X className="h-3 w-3" strokeWidth={1.75} />
+                  <X className="h-3 w-3" strokeWidth={1.5} />
                 </button>
               </span>
             ))}
@@ -413,73 +411,71 @@ export default function LearningProfileTab() {
                 addCustomTag();
               }
             }}
-            placeholder="Add custom interest tag..."
-            className="min-h-[44px] flex-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-base focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC]"
+            placeholder="Add interest tag"
+            className="min-h-[40px] flex-1 rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] px-3 py-1.5 text-base focus:border-[#1D4ED8] focus:bg-white focus:outline-none sm:text-sm dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#EDEDEB]"
           />
           <button
             type="button"
             onClick={addCustomTag}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC] dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC]"
+            className="inline-flex min-h-[40px] min-w-[44px] items-center justify-center gap-1 rounded-lg border border-[#1C1917]/15 bg-[#FAF9F6] px-3.5 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#EFECE6] dark:border-white/[0.1] dark:bg-[#232327] dark:text-[#EDEDEB]"
           >
-            <Plus className="h-3.5 w-3.5" strokeWidth={1.75} /> Add
+            <Plus className="h-3.5 w-3.5" strokeWidth={1.5} /> Add
           </button>
         </div>
       </section>
 
       {/* Email Reminder Toggles */}
-      <section className="space-y-3 border-t border-[#E2E8F0] pt-4 dark:border-[#1F2937]">
-        <div className="flex items-center gap-1.5">
-          <Bell className="h-4 w-4 text-[#2563EB] dark:text-blue-400" strokeWidth={1.75} />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
-            Email Reminders
-          </h3>
+      <section className="space-y-3 border-t border-[#1C1917]/10 pt-4 dark:border-white/[0.08]">
+        <div className="flex items-center gap-2">
+          <Bell className="h-4 w-4 text-[#78716C] dark:text-[#7D7D85]" strokeWidth={1.5} />
+          <h3 className="text-xs font-medium text-[#57534E] dark:text-[#A1A1A8]">Email reminders</h3>
         </div>
 
-        <div className="space-y-2.5">
-          <label className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 dark:border-[#1F2937] dark:bg-[#0B0F19]">
+        <div className="space-y-2">
+          <label className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] px-3.5 py-2.5 dark:border-white/[0.08] dark:bg-[#232327]">
             <div>
-              <p className="text-xs font-semibold">Quiz Practice Reminders</p>
-              <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
-                Get reminders to revisit concepts via spaced practice quizzes.
+              <p className="text-xs font-medium">Quiz practice reminders</p>
+              <p className="text-xs text-[#57534E] dark:text-[#A1A1A8]">
+                Reminders to revisit concepts via spaced practice quizzes
               </p>
             </div>
             <input
               type="checkbox"
               checked={form.quizReminders}
               onChange={(e) => setForm((p) => ({ ...p, quizReminders: e.target.checked }))}
-              className="h-5 w-5 shrink-0 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+              className="h-5 w-5 shrink-0 rounded border-[#1C1917]/20 text-[#1D4ED8] focus:ring-[#1D4ED8]"
             />
           </label>
 
-          <label className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 dark:border-[#1F2937] dark:bg-[#0B0F19]">
+          <label className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-lg border border-[#1C1917]/10 bg-[#FAF9F6] px-3.5 py-2.5 dark:border-white/[0.08] dark:bg-[#232327]">
             <div>
-              <p className="text-xs font-semibold">Weekly Progress Summary</p>
-              <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
-                Receive a weekly digest of lessons completed and quiz performance.
+              <p className="text-xs font-medium">Weekly progress summary</p>
+              <p className="text-xs text-[#57534E] dark:text-[#A1A1A8]">
+                Weekly digest of completed lessons and quiz performance
               </p>
             </div>
             <input
               type="checkbox"
               checked={form.weeklySummary}
               onChange={(e) => setForm((p) => ({ ...p, weeklySummary: e.target.checked }))}
-              className="h-5 w-5 shrink-0 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+              className="h-5 w-5 shrink-0 rounded border-[#1C1917]/20 text-[#1D4ED8] focus:ring-[#1D4ED8]"
             />
           </label>
         </div>
       </section>
 
-      <div className="flex justify-end border-t border-[#E2E8F0] pt-4 dark:border-[#1F2937]">
+      <div className="flex justify-end border-t border-[#1C1917]/10 pt-4 dark:border-white/[0.08]">
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1D4ED8] disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-colors duration-150 ease-out hover:bg-[#1E40AF] disabled:opacity-60 sm:w-auto dark:bg-[#EDEDEB] dark:text-[#121214]"
         >
           {saving ? (
-            <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} />
+            <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
           ) : (
-            <Save className="h-4 w-4" strokeWidth={1.75} />
+            <Save className="h-4 w-4" strokeWidth={1.5} />
           )}
-          Save Learning Profile
+          Save learning profile
         </button>
       </div>
     </form>

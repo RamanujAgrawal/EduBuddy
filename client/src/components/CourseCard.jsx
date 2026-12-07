@@ -4,7 +4,7 @@ import { BookOpen, GraduationCap } from 'lucide-react';
 export default function CourseCard({
   course,
   to,
-  actionLabel = 'View Course',
+  actionLabel = 'View course',
   progressPercentage = null,
 }) {
   const totalLessons =
@@ -14,63 +14,67 @@ export default function CourseCard({
   return (
     <Link
       to={to || `/courses/${course._id}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition hover:border-slate-300 hover:shadow-sm dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-slate-700"
+      className="group flex flex-col overflow-hidden rounded-xl border border-[#1C1917]/10 bg-white shadow-xs transition-[border-color,background-color] duration-150 ease-out hover:border-[#1C1917]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/40 dark:border-white/[0.08] dark:bg-[#18181B] dark:hover:border-white/20"
     >
-      {/* 16:9 Cover Header */}
-      <div className="relative aspect-video w-full overflow-hidden border-b border-[#E2E8F0] bg-slate-100 dark:border-[#1F2937] dark:bg-slate-800/60">
+      {/* 16:9 Cover Header (no zoom on hover) */}
+      <div className="relative aspect-video w-full overflow-hidden border-b border-[#1C1917]/10 bg-[#EFECE6] dark:border-white/[0.08] dark:bg-[#232327]">
         {course.thumbnail ? (
           <img
             src={course.thumbnail}
             alt={course.title}
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-slate-400 dark:text-slate-500">
-            <GraduationCap className="h-10 w-10" strokeWidth={1.75} />
+          <div className="flex h-full items-center justify-center text-[#78716C] dark:text-[#7D7D85]">
+            <GraduationCap className="h-8 w-8" strokeWidth={1.5} />
           </div>
         )}
       </div>
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-5">
-        <div className="mb-2.5 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[11px] font-medium text-[#475569] dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#94A3B8]">
+        <div>
+          <span className="inline-flex items-center rounded border border-[#1C1917]/10 bg-[#F7F5F0] px-2 py-0.5 text-xs font-normal text-[#57534E] dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#A1A1A8]">
             {course.category}
           </span>
+
+          <h3 className="mt-2.5 text-base font-semibold leading-snug text-[#1C1917] transition-colors duration-150 ease-out group-hover:text-[#1D4ED8] dark:text-[#EDEDEB] dark:group-hover:text-blue-400">
+            {course.title}
+          </h3>
+
+          {/* Clamped strictly to 2 lines without flex-1 stretching */}
+          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#57534E] dark:text-[#A1A1A8]">
+            {course.description}
+          </p>
         </div>
 
-        <h3 className="text-base font-semibold tracking-tight text-[#0F172A] transition group-hover:text-[#2563EB] dark:text-[#F8FAFC] dark:group-hover:text-blue-400">
-          {course.title}
-        </h3>
-
-        <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-          {course.description}
-        </p>
-
-        {progressPercentage !== null && (
-          <div className="mt-4">
-            <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-medium text-[#475569] dark:text-[#94A3B8]">Progress</span>
-              <span className="font-semibold text-[#2563EB] dark:text-blue-400">
-                {progressPercentage}%
-              </span>
+        {/* Bottom group pushed down uniformly via mt-auto */}
+        <div className="mt-auto pt-4">
+          {progressPercentage !== null && (
+            <div className="mb-4">
+              <div className="mb-1.5 flex items-center justify-between text-xs tabular-nums">
+                <span className="text-[#57534E] dark:text-[#A1A1A8]">Progress</span>
+                <span className="font-medium text-[#1D4ED8] dark:text-blue-400">
+                  {progressPercentage}%
+                </span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE6] dark:bg-[#232327]">
+                <div
+                  className="h-full origin-left rounded-full bg-[#1D4ED8] transition-transform duration-300 ease-out dark:bg-blue-400"
+                  style={{ transform: `scaleX(${Math.max(0, Math.min(100, progressPercentage)) / 100})` }}
+                />
+              </div>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-              <div
-                className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
-                style={{ width: `${progressPercentage}%` }}
-              />
-            </div>
+          )}
+
+          {/* Bottom Metadata Bar */}
+          <div className="flex items-center justify-between gap-3 border-t border-[#1C1917]/10 pt-3.5 text-xs text-[#78716C] dark:border-white/[0.08] dark:text-[#7D7D85]">
+            <span className="inline-flex items-center gap-2 font-mono tabular-nums">
+              <BookOpen className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+              {totalLessons} lessons · {course.difficulty}
+            </span>
+            <span className="font-medium text-[#1D4ED8] dark:text-blue-400">{actionLabel}</span>
           </div>
-        )}
-
-        {/* Bottom Metadata Bar */}
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E2E8F0] pt-3.5 text-xs text-[#475569] dark:border-[#1F2937] dark:text-[#94A3B8]">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <BookOpen className="h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8]" strokeWidth={1.75} />
-            {totalLessons} lessons · {course.difficulty}
-          </span>
-          <span className="font-semibold text-[#2563EB] dark:text-blue-400">{actionLabel}</span>
         </div>
       </div>
     </Link>

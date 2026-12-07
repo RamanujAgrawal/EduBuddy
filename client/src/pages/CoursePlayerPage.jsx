@@ -34,7 +34,7 @@ export default function CoursePlayerPage() {
   const [course, setCourse] = useState(null);
   const [progress, setProgress] = useState(null);
   const [activeLessonId, setActiveLessonId] = useState('');
-  const [activeTab, setActiveTab] = useState('lesson'); // 'lesson' | 'quiz' | 'assignment' | 'notes'
+  const [activeTab, setActiveTab] = useState('lesson');
   const [syllabusOpen, setSyllabusOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
@@ -45,7 +45,7 @@ export default function CoursePlayerPage() {
   const [updatingProgress, setUpdatingProgress] = useState(false);
   const [error, setError] = useState('');
 
-  useDocumentTitle(course?.title || 'Course Player');
+  useDocumentTitle(course?.title || 'Course player');
 
   useEffect(() => {
     let active = true;
@@ -154,15 +154,15 @@ export default function CoursePlayerPage() {
 
   if (error || !course) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h2 className="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+      <div className="mx-auto max-w-3xl px-6 py-16 text-center">
+        <h2 className="text-xl font-medium text-[#1C1917] dark:text-[#EDEDEB]">
           {error || 'Course not found'}
         </h2>
         <Link
           to="/courses"
-          className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#2563EB] dark:text-blue-400"
+          className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#1D4ED8] dark:text-blue-400"
         >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.75} /> Back to Catalog
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} /> Back to catalog
         </Link>
       </div>
     );
@@ -171,31 +171,31 @@ export default function CoursePlayerPage() {
   const completionPct = progress?.completionPercentage || 0;
 
   return (
-    <div className="mx-auto max-w-[1600px] px-3 py-4 sm:px-6 sm:py-5">
+    <div className="mx-auto max-w-[1600px] px-4 py-5 sm:px-6">
       {/* Top Course Bar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 shadow-xs dark:border-[#1F2937] dark:bg-[#111827]">
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1C1917]/10 bg-white px-4 py-2.5 shadow-xs dark:border-white/[0.08] dark:bg-[#18181B]">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <button
             type="button"
             onClick={() => setSyllabusOpen((v) => !v)}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:border-[#1F2937] dark:text-[#94A3B8] dark:hover:bg-slate-800 dark:hover:text-[#F8FAFC]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1C1917]/10 text-[#57534E] transition-colors duration-150 ease-out hover:bg-[#EFECE6] hover:text-[#1C1917] dark:border-white/[0.08] dark:text-[#A1A1A8] dark:hover:bg-[#232327] dark:hover:text-[#EDEDEB]"
             title={syllabusOpen ? 'Hide curriculum' : 'Show curriculum'}
             aria-label={syllabusOpen ? 'Hide curriculum' : 'Show curriculum'}
           >
             {syllabusOpen ? (
-              <PanelLeftClose className="h-4 w-4" strokeWidth={1.75} />
+              <PanelLeftClose className="h-4 w-4" strokeWidth={1.5} />
             ) : (
-              <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
+              <PanelLeftOpen className="h-4 w-4" strokeWidth={1.5} />
             )}
           </button>
           <Link
             to="/dashboard"
-            className="hidden min-h-[44px] items-center gap-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] sm:inline-flex dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
+            className="hidden min-h-[40px] items-center gap-1.5 text-xs font-medium text-[#57534E] transition-colors duration-150 ease-out hover:text-[#1C1917] sm:inline-flex dark:text-[#A1A1A8] dark:hover:text-[#EDEDEB]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} /> Dashboard
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} /> Dashboard
           </Link>
-          <span className="hidden text-slate-300 sm:inline dark:text-slate-700">/</span>
-          <h1 className="truncate text-sm font-semibold text-[#0F172A] sm:text-base dark:text-[#F8FAFC]">
+          <span className="hidden text-[#D6D3CD] sm:inline dark:text-[#3F3F46]">/</span>
+          <h1 className="truncate text-sm font-medium text-[#1C1917] sm:text-base dark:text-[#EDEDEB]">
             {course.title}
           </h1>
         </div>
@@ -203,48 +203,50 @@ export default function CoursePlayerPage() {
         <button
           type="button"
           onClick={() => setTutorOpen((v) => !v)}
-          className={`hidden min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition lg:inline-flex ${
+          className={`hidden min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors duration-150 ease-out lg:inline-flex ${
             tutorOpen
-              ? 'bg-[#2563EB] text-white'
-              : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-slate-100 dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC] dark:hover:bg-slate-800'
+              ? 'bg-[#1D4ED8] text-white dark:bg-[#EDEDEB] dark:text-[#121214]'
+              : 'border border-[#1C1917]/10 bg-[#FAF9F6] text-[#1C1917] hover:bg-[#EFECE6] dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#EDEDEB] dark:hover:bg-[#2c2c32]'
           }`}
         >
-          <MessageSquareText className="h-4 w-4" strokeWidth={1.75} />
-          <span>{tutorOpen ? 'Hide Lesson Tutor' : 'Lesson Tutor'}</span>
+          <MessageSquareText className="h-4 w-4" strokeWidth={1.5} />
+          <span>{tutorOpen ? 'Hide lesson tutor' : 'Lesson tutor'}</span>
         </button>
       </div>
 
       {/* Main Split-Pane Workspace */}
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-        {/* Left Curriculum Sidebar */}
+        {/* Left Curriculum Sidebar (fixed 240-280 feel, aligned rows) */}
         {syllabusOpen && (
-          <aside className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs dark:border-[#1F2937] dark:bg-[#111827] lg:sticky lg:top-20 lg:col-span-3 lg:max-h-[calc(100dvh-5.5rem)] lg:overflow-y-auto">
-            {/* Thin Course Progress Bar at Top */}
-            <div className="mb-4 border-b border-[#E2E8F0] pb-4 dark:border-[#1F2937]">
-              <div className="mb-1.5 flex items-center justify-between text-xs">
-                <span className="font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
-                  Curriculum
-                </span>
-                <span className="font-semibold text-[#2563EB] dark:text-blue-400">
+          <aside className="rounded-xl border border-[#1C1917]/10 bg-white p-4 shadow-xs dark:border-white/[0.08] dark:bg-[#18181B] lg:sticky lg:top-20 lg:col-span-3 lg:max-h-[calc(100dvh-5.5rem)] lg:overflow-y-auto">
+            <div className="mb-4 border-b border-[#1C1917]/10 pb-4 dark:border-white/[0.08]">
+              <div className="mb-2 flex items-center justify-between text-xs">
+                <span className="font-medium text-[#57534E] dark:text-[#A1A1A8]">Curriculum</span>
+                <span className="font-mono font-medium tabular-nums text-[#1D4ED8] dark:text-blue-400">
                   {completionPct}% ({completedSet.size}/{flattenedLessons.length})
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE6] dark:bg-[#232327]">
                 <div
-                  className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
-                  style={{ width: `${completionPct}%` }}
+                  className="h-full origin-left rounded-full bg-[#1D4ED8] transition-transform duration-300 ease-out dark:bg-blue-400"
+                  style={{
+                    transform: `scaleX(${Math.max(0, Math.min(100, completionPct)) / 100})`,
+                  }}
                 />
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-5">
               {(course.modules || []).map((mod, mIdx) => (
-                <div key={mod._id} className="space-y-1">
-                  <p className="px-2 text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                    {mIdx + 1}. {mod.title}
+                <div key={mod._id} className="space-y-1.5">
+                  <p className="px-2 text-xs font-medium text-[#1C1917] dark:text-[#EDEDEB]">
+                    <span className="mr-1.5 font-mono tabular-nums text-[#78716C] dark:text-[#7D7D85]">
+                      {String(mIdx + 1).padStart(2, '0')}
+                    </span>
+                    {mod.title}
                   </p>
                   <div className="space-y-1">
-                    {(mod.lessons || []).map((lesson) => {
+                    {(mod.lessons || []).map((lesson, lIdx) => {
                       const isActive = String(lesson._id) === String(activeLesson?._id);
                       const done = completedSet.has(String(lesson._id));
                       return (
@@ -252,25 +254,28 @@ export default function CoursePlayerPage() {
                           key={lesson._id}
                           type="button"
                           onClick={() => selectLesson(lesson._id)}
-                          className={`flex min-h-[44px] w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition ${
+                          className={`flex min-h-[40px] w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors duration-150 ease-out ${
                             isActive
-                              ? 'bg-blue-50 font-semibold text-[#2563EB] dark:bg-blue-950/60 dark:text-blue-400'
-                              : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-slate-800/60 dark:hover:text-[#F8FAFC]'
+                              ? 'border-l-2 border-[#1D4ED8] bg-[#F7F5F0] font-medium text-[#1C1917] dark:border-blue-400 dark:bg-[#232327] dark:text-[#EDEDEB]'
+                              : 'text-[#57534E] hover:bg-[#FAF9F6] hover:text-[#1C1917] dark:text-[#A1A1A8] dark:hover:bg-[#232327]/50 dark:hover:text-[#EDEDEB]'
                           }`}
                         >
                           {done ? (
                             <CheckCircle2
-                              className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-                              strokeWidth={1.75}
+                              className="h-4 w-4 shrink-0 text-[#16A34A] dark:text-[#4CC38A]"
+                              strokeWidth={1.5}
                             />
                           ) : (
                             <Circle
-                              className="h-4 w-4 shrink-0 text-slate-300 dark:text-slate-600"
-                              strokeWidth={1.75}
+                              className="h-4 w-4 shrink-0 text-[#D6D3CD] dark:text-[#3F3F46]"
+                              strokeWidth={1.5}
                             />
                           )}
+                          <span className="font-mono text-xs tabular-nums text-[#78716C] dark:text-[#7D7D85]">
+                            {mIdx + 1}.{lIdx + 1}
+                          </span>
                           <span className="flex-1 truncate">{lesson.title}</span>
-                          <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                          <span className="font-mono text-xs tabular-nums text-[#78716C] dark:text-[#7D7D85]">
                             {lesson.durationMinutes}m
                           </span>
                         </button>
@@ -294,12 +299,12 @@ export default function CoursePlayerPage() {
           }`}
         >
           {/* Workspace Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-xs dark:border-[#1F2937] dark:bg-[#111827]">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#1C1917]/10 bg-white p-1.5 shadow-xs dark:border-white/[0.08] dark:bg-[#18181B]">
             {[
               { id: 'lesson', label: 'Lesson', icon: BookOpen },
-              { id: 'quiz', label: 'Practice Quiz', icon: HelpCircle },
+              { id: 'quiz', label: 'Practice quiz', icon: HelpCircle },
               { id: 'assignment', label: 'Assignment', icon: Code2 },
-              { id: 'notes', label: 'Study Notes', icon: BookMarked },
+              { id: 'notes', label: 'Study notes', icon: BookMarked },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -308,13 +313,13 @@ export default function CoursePlayerPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition sm:flex-none sm:px-3.5 sm:text-sm ${
+                  className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-150 ease-out sm:flex-none sm:px-3.5 sm:text-sm ${
                     active
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-slate-800 dark:hover:text-[#F8FAFC]'
+                      ? 'bg-[#1D4ED8] text-white dark:bg-[#EDEDEB] dark:text-[#121214]'
+                      : 'text-[#57534E] hover:bg-[#FAF9F6] hover:text-[#1C1917] dark:text-[#A1A1A8] dark:hover:bg-[#232327] dark:hover:text-[#EDEDEB]'
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -322,20 +327,20 @@ export default function CoursePlayerPage() {
           </div>
 
           {activeLesson && activeTab === 'lesson' && (
-            <div className="min-w-0 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs sm:p-8 dark:border-[#1F2937] dark:bg-[#111827]">
+            <div className="min-w-0 rounded-xl border border-[#1C1917]/10 bg-white p-5 shadow-xs sm:p-8 dark:border-white/[0.08] dark:bg-[#18181B]">
               <div className="mx-auto max-w-3xl">
-                <div className="mb-6 border-b border-[#E2E8F0] pb-5 dark:border-[#1F2937]">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
-                    {activeLesson.moduleTitle}
+                <div className="mb-6 border-b border-[#1C1917]/10 pb-5 dark:border-white/[0.08]">
+                  <p className="font-mono text-xs tabular-nums text-[#1D4ED8] dark:text-blue-400">
+                    {activeLesson.label} · {activeLesson.moduleTitle}
                   </p>
-                  <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
+                  <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.015em] text-[#1C1917] sm:text-3xl dark:text-[#EDEDEB]">
                     {activeLesson.title}
                   </h2>
                 </div>
 
                 {/* Embedded Video */}
                 {activeLesson.videoUrl && (
-                  <div className="mb-6 aspect-video overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#0B0F19] dark:border-[#1F2937]">
+                  <div className="mb-6 aspect-video overflow-hidden rounded-xl border border-[#1C1917]/10 bg-[#121214] dark:border-white/[0.08]">
                     <iframe
                       src={activeLesson.videoUrl}
                       title={activeLesson.title}
@@ -352,7 +357,7 @@ export default function CoursePlayerPage() {
                     {activeLesson.keyConcepts.map((concept) => (
                       <span
                         key={concept}
-                        className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#475569] dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#94A3B8]"
+                        className="rounded border border-[#1C1917]/10 bg-[#FAF9F6] px-2.5 py-1 text-xs text-[#57534E] dark:border-white/[0.08] dark:bg-[#232327] dark:text-[#A1A1A8]"
                       >
                         {concept}
                       </span>
@@ -364,41 +369,41 @@ export default function CoursePlayerPage() {
                 <MarkdownRenderer content={activeLesson.content} />
 
                 {/* Dedicated Bottom Lesson Action Bar */}
-                <div className="mt-10 flex flex-col gap-3 border-t border-[#E2E8F0] pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-[#1F2937]">
+                <div className="mt-10 flex flex-col gap-3 border-t border-[#1C1917]/10 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08]">
                   <button
                     type="button"
                     disabled={activeIndex <= 0}
                     onClick={() => selectLesson(flattenedLessons[activeIndex - 1]._id)}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#0F172A] transition hover:bg-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC] dark:hover:bg-slate-800"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#1C1917]/15 bg-[#FAF9F6] px-4 py-2 text-sm font-medium text-[#1C1917] transition-colors duration-150 ease-out hover:bg-[#EFECE6] disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.1] dark:bg-[#232327] dark:text-[#EDEDEB]"
                   >
-                    <ChevronLeft className="h-4 w-4" strokeWidth={1.75} /> Previous Lesson
+                    <ChevronLeft className="h-4 w-4" strokeWidth={1.5} /> Previous lesson
                   </button>
 
                   <button
                     type="button"
                     onClick={handleToggleComplete}
                     disabled={updatingProgress}
-                    className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                    className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150 ease-out ${
                       isLessonCompleted
-                        ? 'border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300'
-                        : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-slate-100 dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#F8FAFC] dark:hover:bg-slate-800'
+                        ? 'border border-[#16A34A]/30 bg-emerald-50 text-[#16A34A] dark:border-[#4CC38A]/30 dark:bg-emerald-950/40 dark:text-[#4CC38A]'
+                        : 'border border-[#1C1917]/15 bg-[#FAF9F6] text-[#1C1917] hover:bg-[#EFECE6] dark:border-white/[0.1] dark:bg-[#232327] dark:text-[#EDEDEB]'
                     }`}
                   >
                     {updatingProgress ? (
-                      <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} />
+                      <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
                     ) : (
-                      <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+                      <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
                     )}
-                    {isLessonCompleted ? 'Completed' : 'Mark as Complete'}
+                    {isLessonCompleted ? 'Completed' : 'Mark as complete'}
                   </button>
 
                   <button
                     type="button"
                     disabled={activeIndex < 0 || activeIndex >= flattenedLessons.length - 1}
                     onClick={() => selectLesson(flattenedLessons[activeIndex + 1]._id)}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 ease-out hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#EDEDEB] dark:text-[#121214]"
                   >
-                    Next Lesson <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+                    Next lesson <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -449,11 +454,11 @@ export default function CoursePlayerPage() {
         <button
           type="button"
           onClick={() => setTutorOpen(true)}
-          aria-label="Open Lesson Tutor"
-          className="fixed bottom-20 right-4 z-30 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1D4ED8] active:scale-95 md:bottom-6 lg:hidden"
+          aria-label="Open lesson tutor"
+          className="fixed bottom-20 right-4 z-30 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1D4ED8] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-transform duration-150 ease-out hover:bg-[#1E40AF] active:scale-[0.98] md:bottom-6 lg:hidden dark:bg-[#EDEDEB] dark:text-[#121214]"
         >
-          <MessageSquareText className="h-5 w-5" strokeWidth={1.75} />
-          <span>Lesson Tutor</span>
+          <MessageSquareText className="h-4 w-4" strokeWidth={1.5} />
+          <span>Lesson tutor</span>
         </button>
       )}
     </div>

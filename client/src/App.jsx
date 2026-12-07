@@ -10,6 +10,7 @@ import CatalogPage from './pages/CatalogPage';
 import CourseDetailPage from './pages/CourseDetailPage';
 import DashboardPage from './pages/DashboardPage';
 import CoursePlayerPage from './pages/CoursePlayerPage';
+import LegalPage from './pages/LegalPage';
 import { ProfilePage, SignInPage, SignUpPage } from './pages/AuthPages';
 import { api, getAuthHeaders } from './lib/api';
 
@@ -49,10 +50,11 @@ function AppShell({ clerkEnabled }) {
   const showFooter =
     location.pathname === '/' ||
     location.pathname === '/courses' ||
-    location.pathname.startsWith('/courses/');
+    location.pathname.startsWith('/courses/') ||
+    location.pathname.startsWith('/legal/');
 
   return (
-    <div className="flex min-h-dvh w-full flex-col overflow-x-hidden bg-[#F8FAFC] pb-20 text-[#0F172A] transition-colors md:pb-0 dark:bg-[#0B0F19] dark:text-[#F8FAFC]">
+    <div className="flex min-h-dvh w-full flex-col overflow-x-hidden bg-[#F7F5F0] pb-20 text-[#1C1917] transition-colors duration-150 ease-out md:pb-0 dark:bg-[#121214] dark:text-[#EDEDEB]">
       <Navbar clerkEnabled={clerkEnabled} />
       <div className="flex-1">
         <Routes>
@@ -62,6 +64,9 @@ function AppShell({ clerkEnabled }) {
             path="/courses/:id"
             element={<CourseDetailPage clerkEnabled={clerkEnabled} />}
           />
+          <Route path="/legal/privacy" element={<LegalPage docKey="privacy" />} />
+          <Route path="/legal/terms" element={<LegalPage docKey="terms" />} />
+          <Route path="/legal/academic-integrity" element={<LegalPage docKey="integrity" />} />
 
           {/* Clerk Auth Routes */}
           <Route path="/sign-in/*" element={<SignInPage clerkEnabled={clerkEnabled} />} />

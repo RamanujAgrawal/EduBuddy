@@ -18,9 +18,9 @@ function ClerkProtectedGuard({ children, location }) {
   if (!isLoaded) {
     return (
       <div className="flex min-h-[60dvh] items-center justify-center">
-        <div className="flex flex-col items-center gap-3 text-[#475569] dark:text-[#94A3B8]">
-          <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" strokeWidth={1.75} />
-          <p className="text-sm font-medium">Verifying your session...</p>
+        <div className="flex flex-col items-center gap-3 text-[#57534E] dark:text-[#A1A1A8]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#1D4ED8] dark:text-blue-400" strokeWidth={1.5} />
+          <p className="text-sm font-medium">Verifying your session</p>
         </div>
       </div>
     );
